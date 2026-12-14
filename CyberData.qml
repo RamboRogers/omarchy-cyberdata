@@ -190,7 +190,8 @@ BarWidget {
           onClicked: root.runAction(root.paused ? "resume" : "pause")
         }
         Row {
-          visible: root.online && !root.paused
+          visible: root.online
+          enabled: !root.paused
           width: parent.width
           spacing: column.spacing
           Repeater {
@@ -204,7 +205,8 @@ BarWidget {
           }
         }
         Action {
-          visible: root.online && root.report.folders > 0 && !root.paused && !root.report.scanning
+          visible: root.online && root.report.folders > 0
+          enabled: !worker.running && !root.paused && !root.report.scanning
           text: strings.t("scan")
           onClicked: root.runAction("scan")
         }
