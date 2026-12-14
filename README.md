@@ -8,11 +8,7 @@ Open document search from the bar and see what [CyberData](https://github.com/Ra
 
 Requires Omarchy Quattro with its Quickshell bar, Git, Python 3.10 or later (standard library only), a browser and CyberData 2.2.4. The widget connects to the local dashboard on `127.0.0.1:8766`. It works with a running service, including the [Linux release](https://github.com/RamboRogers/CyberData/releases/tag/v2.2.4).
 
-If you need CyberData, install it in your account with Go 1.27.5 or newer.
-
-```sh
-omarchy pkg add go python && CGO_ENABLED=0 GOBIN="$HOME/.local/bin" go install -trimpath github.com/RamboRogers/cyberdata/v2/cmd/cyberdata@v2.2.4
-```
+If you need CyberData, follow the [Linux installation guide](https://github.com/RamboRogers/CyberData#linux). To let the widget start the service, put the extracted executable in `~/.local/bin` or on PATH. The plugin does not download or install software.
 
 Review the plugin source before enabling it. Omarchy runs plugins inside your shell without a sandbox.
 
