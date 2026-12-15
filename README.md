@@ -17,7 +17,7 @@ Before starting a downloaded service, verify it against the [pinned CyberData so
 | amd64 | `925531b41fd239fa5fa396c1eced2ce0bb4d2eb6319287c4d3375eb6b97605ff` |
 | arm64 | `4503a345ae93a670af4eb6935f598a33dd78431e23ae10c26cc79adec332e358` |
 
-Use a fresh directory with Bash, curl, coreutils, tar, Git and Go installed. Change `amd64` to `arm64` on ARM64. The archive digests here also let you check the download before extraction, independently of the release's checksum file.
+Save [verify-linux.sh](verify-linux.sh) from this reviewed plugin revision in a fresh directory and inspect it before use. You need Bash, curl, coreutils, tar, Git and Go. Change `amd64` to `arm64` on ARM64. The archive digests here also let you check the download before extraction, independently of the release's checksum file.
 
 ```bash
 set -e
@@ -30,11 +30,10 @@ esac
 curl -fL -o "$archive" "https://github.com/RamboRogers/CyberData/releases/download/v2.2.4/$archive"
 printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
 tar -xzf "$archive"
-git clone https://github.com/RamboRogers/omarchy-cyberdata.git
-bash omarchy-cyberdata/verify-linux.sh "$arch" "CyberData-linux-$arch/cyberdata"
+bash ./verify-linux.sh "$arch" "CyberData-linux-$arch/cyberdata"
 ```
 
-Review [verify-linux.sh](verify-linux.sh) before running it. It checks the executable digest, fetches only commit `de8a0a341536850f8071d479b65165e875e83684` without tags, builds into a temporary directory, verifies Go module contents and compares the bytes. The original build preceded tagging, so fetching the tag would change Go's embedded module version. Go may fetch the exact toolchain and dependencies. The verifier never runs the downloaded executable.
+The verifier checks the executable digest, fetches only commit `de8a0a341536850f8071d479b65165e875e83684` without tags, builds into a temporary directory, verifies Go module contents and compares the bytes. The original build preceded tagging, so fetching the tag would change Go's embedded module version. Go may fetch the exact toolchain and dependencies. The verifier never runs the downloaded executable.
 
 Only proceed after `Verified`. Keep the extracted folder and run its `./cyberdata serve` in a terminal. For widget startup, place the verified executable in `~/.local/bin` or on PATH. To check an existing installation, pass the actual executable path as the second argument. These pins apply only to the official 2.2.4 Linux builds. The widget does not check binaries at runtime.
 
